@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocolo do Sono — Durma profundamente todas as noites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#0a0d16;
+    --bg-card:#12172440;
+    --bg-card-solid:#141a28;
+    --line:#242c3d;
+    --gold:#d9b877;
+    --gold-soft:#d9b87722;
+    --dusk:#7d93b8;
+    --text:#f0ece1;
+    --text-muted:#9aa3b7;
+    --text-faint:#6b7488;
+    --radius:14px;
+    --max:1120px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg-deep);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -5%, #1c2740 0%, transparent 60%),
+      radial-gradient(ellipse 700px 500px at 90% 10%, #21181f 0%, transparent 55%);
+    pointer-events:none; z-index:0;
+  }
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 24px; position:relative; z-index:1;}
+  h1,h2,h3{
+    font-family:'Barlow Condensed',sans-serif; font-weight:800;
+    text-transform:uppercase; letter-spacing:0.01em;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.16em;
+    text-transform:uppercase; color:var(--gold); font-weight:500;
+  }
+  a{color:inherit; text-decoration:none;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(14px); background:#0a0d16cc;
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; padding:16px 24px;}
+  .logo{font-family:'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:0.02em; font-size:18px; font-weight:600;}
+  .logo span{color:var(--gold);}
+  .nav-cta{
+    background:var(--gold); color:#0a0d16; font-weight:700; font-size:13px;
+    padding:10px 20px; border-radius:100px; display:inline-block;
+  }
+
+  /* HERO */
+  .hero{padding:72px 0 60px; position:relative;}
+  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;}
+  .hero h1{font-size:60px; font-weight:900; line-height:0.98; margin:18px 0 22px;}
+  .hero h1 em{font-style:normal; color:var(--gold);}
+  .hero p.lead{font-size:17px; color:var(--text-muted); max-width:480px; margin-bottom:28px;}
+  .cta-btn{
+    display:inline-flex; align-items:center; gap:10px;
+    background:linear-gradient(135deg, var(--gold), #c49a5a);
+    color:#0a0d16; font-weight:800; font-size:16px;
+    padding:16px 30px; border-radius:100px;
+    box-shadow:0 8px 30px -6px #d9b87755;
+    transition:transform .2s ease;
+  }
+  .cta-btn:hover{transform:translateY(-2px);}
+  .cta-sub{font-size:12.5px; color:var(--text-faint); margin-top:10px;}
+  .stat-row{display:flex; gap:28px; margin-top:36px; flex-wrap:wrap;}
+  .stat b{font-family:'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:0.02em; font-size:26px; display:block; color:var(--text);}
+  .stat span{font-size:12px; color:var(--text-faint); text-transform:uppercase; letter-spacing:.06em;}
+
+  /* signature wave visual */
+  .hero-visual{
+    background:var(--bg-card-solid); border:1px solid var(--line); border-radius:20px;
+    padding:28px; position:relative; overflow:hidden;
+  }
+  .hero-visual .tag{font-size:12px; color:var(--text-faint); font-family:'JetBrains Mono',monospace; margin-bottom:6px;}
+  .hero-visual svg{width:100%; height:auto; display:block;}
+  .cover-card{
+    margin-top:20px; display:flex; gap:14px; align-items:center;
+    border-top:1px solid var(--line); padding-top:18px;
+  }
+  .book{
+    width:56px; height:78px; border-radius:4px;
+    background:linear-gradient(160deg,#1a2233,#0d1119);
+    border:1px solid #2c3548; position:relative; flex-shrink:0;
+  }
+  .book::after{
+    content:""; position:absolute; left:6px; top:10px; right:6px; height:2px; background:var(--gold); opacity:.7;
+  }
+  .cover-card .t{font-size:13px; font-weight:600;}
+  .cover-card .s{font-size:11.5px; color:var(--text-faint);}
+
+  /* PAIN */
+  .section{padding:76px 0;}
+  .section h2{font-size:38px; font-weight:800; text-align:center; margin-bottom:14px;}
+  .section .sub{text-align:center; color:var(--text-muted); max-width:560px; margin:0 auto 46px; font-size:15px;}
+  .pain-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .pain-card{
+    background:var(--bg-card-solid); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px; text-align:left;
+  }
+  .pain-card .mark{color:var(--gold); font-size:20px; margin-bottom:12px; display:block;}
+  .pain-card h3{font-size:16px; font-family:'Inter',sans-serif; font-weight:700; margin-bottom:8px;}
+  .pain-card p{font-size:13.5px; color:var(--text-muted);}
+
+  /* CONTENT LIST */
+  .content-list{
+    background:var(--bg-card-solid); border:1px solid var(--line); border-radius:20px; padding:8px;
+  }
+  .content-item{
+    display:flex; align-items:center; gap:16px; padding:16px 20px;
+    border-bottom:1px solid var(--line);
+  }
+  .content-item:last-child{border-bottom:none;}
+  .content-item .num{
+    font-family:'JetBrains Mono',monospace; color:var(--gold); font-size:13px; width:28px; flex-shrink:0;
+  }
+  .content-item .txt b{font-size:14.5px; font-weight:600; display:block;}
+  .content-item .txt span{font-size:12.5px; color:var(--text-faint);}
+
+  /* BONUS STACK */
+  .bonus-section{
+    background:linear-gradient(180deg, #10151f, #0a0d16);
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .stack-card{
+    background:var(--bg-card-solid); border:1px solid var(--line); border-radius:20px;
+    padding:36px; max-width:640px; margin:0 auto;
+  }
+  .stack-row{
+    display:flex; gap:16px; align-items:flex-start; padding:18px 0; border-bottom:1px dashed var(--line);
+  }
+  .stack-row:last-of-type{border-bottom:none;}
+  .stack-icon{
+    width:44px; height:44px; border-radius:10px; background:var(--gold-soft);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--gold); font-size:18px;
+  }
+  .stack-row h3{font-family:'Inter'; font-size:15.5px; font-weight:700;}
+  .stack-row p{font-size:13px; color:var(--text-muted); margin-top:2px;}
+  .stack-row .price{margin-left:auto; text-align:right; flex-shrink:0;}
+  .stack-row .price .old{font-size:12px; color:var(--text-faint); text-decoration:line-through;}
+  .stack-row .price .free{font-size:13px; color:var(--gold); font-weight:700;}
+  .stack-total{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top:22px; padding-top:22px; border-top:1px solid var(--line);
+  }
+  .stack-total .label{font-size:13px; color:var(--text-muted);}
+  .stack-total .value .old{font-size:15px; color:var(--text-faint); text-decoration:line-through; display:block;}
+  .stack-total .value .new{font-family:'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:0.02em; font-size:34px; color:var(--gold);}
+  .badge-off{
+    background:#3a2e17; color:var(--gold); font-size:11px; font-weight:700;
+    padding:4px 10px; border-radius:100px; display:inline-block; margin-bottom:14px;
+  }
+
+  /* TESTIMONIALS */
+  .testi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .testi-card{
+    background:var(--bg-card-solid); border:1px solid var(--line); border-radius:var(--radius); padding:24px;
+  }
+  .stars{color:var(--gold); font-size:14px; margin-bottom:10px;}
+  .testi-card p{font-size:13.5px; color:var(--text-muted); margin-bottom:14px;}
+  .testi-name{font-size:13px; font-weight:700;}
+  .testi-role{font-size:11.5px; color:var(--text-faint);}
+  .fine-note{text-align:center; font-size:11.5px; color:var(--text-faint); margin-top:20px;}
+
+  /* GUARANTEE */
+  .guarantee{
+    display:flex; align-items:center; gap:28px;
+    background:var(--bg-card-solid); border:1px solid var(--line); border-radius:20px; padding:32px;
+  }
+  .g-seal{
+    width:88px; height:88px; border-radius:50%; border:2px solid var(--gold);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    font-family:'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:0.02em; font-size:13px; color:var(--gold); text-align:center; line-height:1.2;
+  }
+  .guarantee h3{font-size:19px; margin-bottom:6px;}
+  .guarantee p{font-size:13.5px; color:var(--text-muted);}
+
+  /* FAQ */
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    padding:20px 4px; display:flex; justify-content:space-between; align-items:center;
+    cursor:pointer; font-weight:600; font-size:15px;
+  }
+  .faq-q .plus{color:var(--gold); font-size:18px; transition:transform .25s ease;}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .3s ease;}
+  .faq-a p{padding:0 4px 20px; color:var(--text-muted); font-size:13.5px; max-width:640px;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+
+  /* FINAL CTA */
+  .final-cta{text-align:center; padding:90px 0;}
+  .final-cta h2{font-size:34px; margin-bottom:14px;}
+  .final-cta p{color:var(--text-muted); max-width:480px; margin:0 auto 30px; font-size:15px;}
+
+  footer{border-top:1px solid var(--line); padding:34px 0; text-align:center;}
+  footer p{font-size:11.5px; color:var(--text-faint); max-width:600px; margin:0 auto 6px;}
+
+  /* sticky mobile bar */
+  .sticky-bar{
+    display:none; position:fixed; bottom:0; left:0; right:0; z-index:60;
+    background:#0a0d16ee; backdrop-filter:blur(10px); border-top:1px solid var(--line);
+    padding:12px 16px; align-items:center; justify-content:space-between;
+  }
+  .sticky-bar .price{font-family:'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:0.02em; color:var(--gold); font-size:17px;}
+  .sticky-bar .cta-btn{padding:11px 20px; font-size:14px;}
+
+  @media (max-width:880px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:42px;}
+    .section h2{font-size:28px;}
+    .pain-grid, .testi-grid{grid-template-columns:1fr;}
+    .section{padding:56px 0;}
+    .guarantee{flex-direction:column; text-align:center;}
+    .sticky-bar{display:flex;}
+    body{padding-bottom:70px;}
+    .stack-row{flex-wrap:wrap;}
+    .stack-row .price{margin-left:0; text-align:left;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">Connecta FY | Protocolo <span>do Sono</span></div>
+    <a href="#oferta" class="nav-cta">Quero dormir melhor</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Para quem já tentou de tudo e ainda vira a noite</span>
+      <h1>Durma profundamente<br>todas as noites, <em>sem remédio.</em></h1>
+      <p class="lead">Um protocolo de 21 dias que ensina seu corpo a desligar sozinho — mesmo se sua mente costuma acelerar assim que a luz apaga.</p>
+      <a href="#oferta" class="cta-btn">Quero o protocolo agora →</a>
+      <p class="cta-sub">Acesso imediato em PDF · pagamento único ·</p>
+      <div class="stat-row">
+        <div class="stat"><b>21</b><span>dias de plano</span></div>
+        <div class="stat"><b>34</b><span>páginas de conteúdo</span></div>
+        <div class="stat"><b>R$9,99</b><span>pagamento único</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="tag">// o que acontece com sua mente no protocolo</div>
+      <svg viewBox="0 0 400 140" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,70 Q10,10 20,70 T40,70 Q50,20 60,70 T80,70 Q90,30 100,70 T120,70 Q128,45 136,70 T152,70 Q158,55 164,70 T180,70 Q184,62 188,70 T200,70 L400,70"
+          fill="none" stroke="#d9b877" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+        <line x1="0" y1="70" x2="400" y2="70" stroke="#242c3d" stroke-width="1"/>
+        <text x="4" y="130" fill="#6b7488" font-size="10" font-family="JetBrains Mono, monospace">mente acelerada</text>
+        <text x="320" y="130" fill="#6b7488" font-size="10" font-family="JetBrains Mono, monospace">sono profundo</text>
+      </svg>
+      <div class="cover-card">
+        <div class="book"></div>
+        <div>
+          <div class="t">Protocolo do Sono</div>
+          <div class="s">PDF · 34 páginas · 8 capítulos + bônus</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Se alguma dessas frases é sua, você já sabe do que se trata</h2>
+    <p class="sub">Não é falta de cansaço. É o corpo que não recebeu o sinal certo de que é hora de desligar.</p>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <span class="mark">01</span>
+        <h3>Deito cansado, mas a mente não para</h3>
+        <p>Os pensamentos do dia sobem justamente na hora que o quarto fica em silêncio — e você fica ali, olhando pro teto.</p>
+      </div>
+      <div class="pain-card">
+        <span class="mark">02</span>
+        <h3>Acordo às 3h e não volto a dormir</h3>
+        <p>Você olha pro relógio, calcula quantas horas restam, e a ansiedade de "preciso dormir" te mantém acordado.</p>
+      </div>
+      <div class="pain-card">
+        <span class="mark">03</span>
+        <h3>Já tentei chá, app e melatonina</h3>
+        <p>Nada resolveu porque o problema não é um produto isolado — é a rotina inteira das duas horas antes de deitar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>O que tem dentro do protocolo</h2>
+    <p class="sub">Nada de teoria solta. Cada capítulo termina em ação prática pro seu dia a dia.</p>
+    <div class="content-list">
+      <div class="content-item"><span class="num">01</span><div class="txt"><b>Por que você não consegue dormir</b><span>a ciência por trás da insônia comportamental</span></div></div>
+      <div class="content-item"><span class="num">02</span><div class="txt"><b>Os 3 erros que sabotam seu sono</b><span>o que você provavelmente faz sem perceber</span></div></div>
+      <div class="content-item"><span class="num">03</span><div class="txt"><b>O protocolo das 2 horas antes de dormir</b><span>a espinha dorsal do método, passo a passo</span></div></div>
+      <div class="content-item"><span class="num">04</span><div class="txt"><b>O ambiente ideal para dormir</b><span>luz, temperatura e som — o que realmente importa</span></div></div>
+      <div class="content-item"><span class="num">05</span><div class="txt"><b>Respiração para desligar a mente</b><span>a técnica 4-7-8 explicada e aplicada</span></div></div>
+      <div class="content-item"><span class="num">06—17</span><div class="txt"><b>Ansiedade, exercício, turnos, viagens e mais</b><span>capítulos extras pra cada situação da sua rotina</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="oferta">
+  <div class="wrap" style="text-align:center; max-width:560px;">
+    <h2>Garanta o Protocolo do Sono</h2>
+    <p class="sub">PDF de 34 páginas, 8 capítulos + bônus, diário de sono e acesso imediato.</p>
+    <div class="stack-card" style="text-align:center;">
+      <div class="stack-total" style="border-top:none; margin-top:0; padding-top:0; justify-content:center; flex-direction:column; gap:4px;">
+        <div class="value"><span class="new">R$9,99</span></div>
+        <div class="label">pagamento único · sem assinatura</div>
+      </div>
+      <a href="#" class="cta-btn" style="width:100%; justify-content:center; margin-top:22px;">Quero o Protocolo do Sono →</a>
+      <p class="cta-sub" style="text-align:center;">Acesso imediato após a confirmação do pagamento · garantia de 7 dias</p>
+    </div>
+  </div>
+</section>
+
+<section class="bonus-section section">
+  <div class="wrap" style="text-align:center;">
+    <span class="badge-off">Oferta por tempo limitado</span>
+    <h2>Leve os dois juntos e economize</h2>
+    <p class="sub">Dormir bem é metade da equação. A outra metade é como você começa o dia depois. Junte o Protocolo do Sono com o Manual da Manhã e feche o ciclo completo.</p>
+    <div class="stack-card" style="text-align:left;">
+      <div class="stack-row">
+        <div class="stack-icon">01</div>
+        <div><h3>Protocolo do Sono</h3><p>34 páginas · 8 capítulos + bônus + diário de sono</p></div>
+        <div class="price"><span class="old">R$9,99</span></div>
+      </div>
+      <div class="stack-row">
+        <div class="stack-icon">02</div>
+        <div><h3>Manual da Manhã</h3><p>rotina de 20 minutos pra acordar com energia e foco</p></div>
+        <div class="price"><span class="old">R$27,90</span></div>
+      </div>
+      <div class="stack-total">
+        <div class="label">De <s>R$49,99</s> no combo, por apenas</div>
+        <div class="value"><span class="new">R$19,99</span></div>
+      </div>
+      <a href="#" class="cta-btn" style="width:100%; justify-content:center; margin-top:22px;">Quero o combo completo →</a>
+      <p class="cta-sub" style="text-align:center;">Economia de R$17,90 em relação à compra separada</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Quem já aplicou, sentiu diferença</h2>
+    <p class="sub">Resultados variam de pessoa pra pessoa — o protocolo é sobre consistência, não milagre.</p>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>Comecei só cortando o celular à noite, seguindo o capítulo 3. Na segunda semana já sentia diferença pra pegar no sono.</p>
+        <div class="testi-name">Camila R.</div>
+        <div class="testi-role">Designer autônoma</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>A parte que mais me ajudou foi o capítulo de acordar de madrugada. Parei de olhar pro relógio e isso mudou tudo.</p>
+        <div class="testi-name">Diego M.</div>
+        <div class="testi-role">Analista de sistemas</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>Trabalho em plantão e achei que nenhum conteúdo ia servir pra minha rotina. O capítulo 14 foi feito pra isso.</p>
+        <div class="testi-name">Renata S.</div>
+        <div class="testi-role">Enfermeira</div>
+      </div>
+    </div>
+    <p class="fine-note">Depoimentos ilustrativos de aplicação do método.</p>
+  </div>
+</section>
+
+
+
+<section class="section">
+  <div class="wrap" style="max-width:720px;">
+    <h2>Perguntas frequentes</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">Em quanto tempo recebo o material? <span class="plus">+</span></div>
+        <div class="faq-a"><p>Imediatamente após a confirmação do pagamento, por e-mail e na área de membros.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Funciona pra quem tem insônia há anos? <span class="plus">+</span></div>
+        <div class="faq-a"><p>O protocolo foca em hábitos comportamentais. Casos de insônia crônica ou apneia devem ser acompanhados por um médico junto com o material.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Preciso comprar algo além do ebook? <span class="plus">+</span></div>
+        <div class="faq-a"><p>Não. Todas as técnicas usam o que você já tem em casa.</p></div>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="wrap">
+    <h2>Sua próxima noite pode ser diferente</h2>
+    <p>Protocolo do Sono a partir de R$9,99, ou o combo completo com o Manual da Manhã por R$19,99.</p>
+    <a href="#oferta" class="cta-btn">Quero dormir melhor hoje →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Este material tem caráter educativo e não substitui diagnóstico ou tratamento médico, em outros casos, consulte um profissional de saúde.</p>
+    <p>© Connecta FY — Todos os direitos reservados</p>
+  </div>
+</footer>
+
+<div class="sticky-bar">
+  <span class="price">R$9,99</span>
+  <a href="#oferta" class="cta-btn">Quero agora →</a>
+</div>
+
+<script>
+document.querySelectorAll('.faq-item').forEach(item=>{
+  const q = item.querySelector('.faq-q');
+  const a = item.querySelector('.faq-a');
+  q.addEventListener('click', ()=>{
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open'); i.querySelector('.faq-a').style.maxHeight=null;});
+    if(!isOpen){ item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+  });
+});
+</script>
+
+</body>
+</html>
